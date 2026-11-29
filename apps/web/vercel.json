@@ -4,6 +4,13 @@
   "outputDirectory": "build/client",
   "routes": [
     {
+      "src": "/(.*)",
+      "headers": {
+        "Content-Security-Policy": "frame-ancestors 'self' https://talha-keskin.vercel.app"
+      },
+      "continue": true
+    },
+    {
       "src": "/api/(.*)",
       "dest": "https://veteriner-site-api.vercel.app/api/$1"
     },
